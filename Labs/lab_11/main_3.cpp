@@ -1,6 +1,6 @@
-#include <iostream>
-#include <fstream>
-#include <windows.h>
+#include <iostream>   //ОЧЕРЕДЬ
+#include <fstream>    //ОЧЕРЕДЬ
+#include <windows.h>  //ОЧЕРЕДЬ
 
 using namespace std;
 
