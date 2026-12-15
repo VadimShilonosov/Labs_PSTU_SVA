@@ -1,6 +1,6 @@
-#include <iostream>
-#include <fstream>
-#include <windows.h>
+#include <iostream>   //СТРОКИ
+#include <fstream>    //СТРОКИ
+#include <windows.h>  //СТРОКИ
 
 using namespace std;
 
