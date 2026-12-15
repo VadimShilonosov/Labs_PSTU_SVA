@@ -315,11 +315,11 @@ int main()
     printStack(stTop);
 
     swapFirstLastStack(stTop);
-    cout << "Вариант 27 (обмен первого и последнего): ";
+    cout << "Обмен первого и последнего: ";
     printStack(stTop);
 
     insertBeforeKeyStack(stTop, 19, 55);
-    cout << "Вариант 27 (добавление 55 перед ключом 19): ";
+    cout << "Добавление 55 перед ключом 19: ";
     printStack(stTop);
 
     insertionSortStack(stTop);
