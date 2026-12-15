@@ -1,6 +1,6 @@
-#include <iostream>
-#include <fstream>
-#include <windows.h>
+#include <iostream>   //СТЕК
+#include <fstream>    //СТЕК
+#include <windows.h>  //СТЕК
 
 using namespace std;
 
