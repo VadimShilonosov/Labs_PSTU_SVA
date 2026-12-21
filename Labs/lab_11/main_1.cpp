@@ -619,7 +619,7 @@ int main()
     cout << "Обмен первого и последнего элементов: ";
     printSList(sHead);
 
-    insertBeforeKeyS(sHead, 19, 55); // уже описанная ранее функция (см. стр. 586)
+    insertBeforeKeyS(sHead, 19, 55); // уже описанная ранее функция (см. стр. 602)
     cout << "Добавление 55 перед ключом 19: ";
     printSList(sHead);
 
@@ -679,7 +679,7 @@ int main()
     cout << "Обмен первого и последнего: ";
     printDList(dHead);
 
-    insertBeforeKeyD(dHead, dTail, 19, 55); // уже описанная ранее функция (см. стр. 646)
+    insertBeforeKeyD(dHead, dTail, 19, 55); // уже описанная ранее функция (см. стр. 662)
     cout << "Добавление 55 перед ключом 19: ";
     printDList(dHead);
 
