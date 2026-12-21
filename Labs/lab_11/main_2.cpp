@@ -206,10 +206,13 @@ void swapFirstLastStack(StNode*& top) // вариант 27: обмен перв�
 
 void insertionSortStack(StNode*& top) // сортировка стека вставками по возрастанию (минимум на вершине)
 {
+    int counter = 0;
+    cout << "--- СОРТИРОВКА ВСТАВКОЙ ---" << endl << endl;
     StNode* sorted = nullptr; // держим отсортированные элементы так, чтобы максимум был на вершине sorted
     int cur;
     while (popStack(top, cur))
     {
+        counter++;
         int s;
         int moved = 0;
         while (popStack(sorted, s))
@@ -231,12 +234,17 @@ void insertionSortStack(StNode*& top) // сортировка стека вст�
             popStack(top, s);
             pushStack(sorted, s);
         }
+        cout << "Шаг " << counter << " -  неотсортированный стек: ";
+        printStack(top);
+        cout << "          отсортированный стек: ";
+        printStack(sorted);
     }
     int x;
     while (popStack(sorted, x))
     {
-        pushStack(top, x); // разворачиваем: минимум оказывается на вершине top
+        pushStack(top, x); // разворачиваем стек
     }
+    cout << endl;
 }
 
 void saveStack(StNode*& top, const char* filename) // сохранение стека в файл (от вершины к дну)
