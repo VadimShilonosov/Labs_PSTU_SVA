@@ -214,10 +214,13 @@ void swapFirstLastS(SNode*& head) // меняет местами первый и
 
 void insertionSortS(SNode*& head) // сортировка по возрастанию
 {
+    cout << "--- СОРТИРОВКА ВСТАВКОЙ ---" << endl << endl;
+    int counter = 0;
     SNode* sorted = nullptr;
     SNode* cur = head;
     while (cur != nullptr) // пока не дошли до конца списка
     {
+        counter++;
         SNode* nextNode = cur->next;
         if (sorted == nullptr || cur->key <= sorted->key) // проверка надо ли сортировать
         {
@@ -235,8 +238,13 @@ void insertionSortS(SNode*& head) // сортировка по возраста�
             s->next = cur;
         }
         cur = nextNode;
+        cout << "Шаг " << counter << " -  исходный массив: ";
+        printSList(cur);
+        cout << "          отсортированный массив: ";
+        printSList(sorted);
     }
     head = sorted;
+    cout << endl;
 }
 
 void saveSList(SNode* head, const char* filename) // сохранение списка в файл
@@ -479,11 +487,14 @@ void swapFirstLastD(DNode*& head, DNode*& tail) // меняем местами �
 
 void insertionSortD(DNode*& head, DNode*& tail) // сортировка по возрастанию
 {
+    int counter = 0;
+    cout << "---  СОРТИРОВКА ВСТАВКОЙ ---" << endl << endl;
     DNode* sHead = nullptr;
     DNode* sTail = nullptr;
     DNode* cur = head;
     while (cur != nullptr) // пока не дошли до конца списка
     {
+        counter++;
         DNode* nextNode = cur->next;
         cur->prev = nullptr;
         cur->next = nullptr;
@@ -517,16 +528,21 @@ void insertionSortD(DNode*& head, DNode*& tail) // сортировка по в�
             s->next = cur;
         }
         cur = nextNode;
+        cout << "Шаг " << counter << " -  неотсортированный список: ";
+        printDList(cur);
+        cout << "          отсортированный список: ";
+        printDList(sHead);
     }
     head = sHead;
     tail = sTail;
+    cout << endl;
 }
 
 void saveDList(DNode* head, const char* filename) // сохранение списка в файле
 {
     ofstream fout(filename); // создание и открытие файла для записи
     DNode* p = head;
-    while (p != nullptr) 
+    while (p != nullptr)
     {
         fout << p->key << " "; // запись значений элементов через пробел
         p = p->next;
@@ -622,7 +638,7 @@ int main()
     destroySList(sHead);
 
 
-    cout << endl << "=== ДВУНАПРАВЛЕННЫЙ СПИСОК ===" << endl;
+    cout << endl << endl << "=== ДВУНАПРАВЛЕННЫЙ СПИСОК ===" << endl;
     DNode* dHead = nullptr;
     DNode* dTail = nullptr;
     createDList(dHead, dTail, initArr, 6);
@@ -664,7 +680,7 @@ int main()
     printDList(dHead);
 
     insertBeforeKeyD(dHead, dTail, 19, 55); // уже описанная ранее функция (см. стр. 646)
-    cout << "Вариант 27 (добавление 55 перед ключом 19): ";
+    cout << "Добавление 55 перед ключом 19: ";
     printDList(dHead);
 
     insertionSortD(dHead, dTail);
