@@ -250,6 +250,8 @@ void swapFirstLastQueue(Queue& q) // вариант 27: обмен первог�
 
 void insertionSortQueue(Queue& q) // сортировка очереди вставками по возрастанию
 {
+    int counter = 0;
+    cout << "--- СОРТИРОВКА ВСТАВКОЙ ---" << endl << endl;
     Queue sorted;
     initQueue(sorted);
     Queue tmp;
@@ -258,6 +260,7 @@ void insertionSortQueue(Queue& q) // сортировка очереди вст�
     int cur;
     while (popQueue(q, cur))
     {
+        counter++;
         int s;
         bool inserted = false;
         while (popQueue(sorted, s))
@@ -277,12 +280,17 @@ void insertionSortQueue(Queue& q) // сортировка очереди вст�
         {
             pushQueue(sorted, s);
         }
+        cout << "Шаг " << counter << " -  неотсортированная очередь: ";
+        printQueue(q);
+        cout << "          отсортированная очередь: ";
+        printQueue(sorted);
     }
     int x;
     while (popQueue(sorted, x))
     {
         pushQueue(q, x);
     }
+    cout << endl;
 }
 
 void saveQueue(Queue& q, const char* filename) // сохранение очереди в файл от начала к концу
